@@ -1,0 +1,32 @@
+name: Sensor Array Core
+version: "0.1.0"
+slug: sensor_array_core
+description: >-
+  Planetary Sensor Grid for LCARS Bridge: God's Eye View, a live 3D globe of
+  public flight, ship, satellite and weather data, served through Ingress.
+url: https://github.com/Davidadragoo/lcars-sensor-array/tree/main/sensor_array_core
+arch:
+  - aarch64
+  - amd64
+startup: application
+boot: auto
+ingress: true
+ingress_port: 8099
+panel_icon: mdi:earth
+panel_title: Long Range Sensors
+options:
+  cesium_ion_token: ""
+  aisstream_api_key: ""
+  firms_map_key: ""
+  tomtom_api_key: ""
+  opensky_client_id: ""
+  opensky_client_secret: ""
+  node_memory_mb: 1024
+schema:
+  cesium_ion_token: password?
+  aisstream_api_key: password?
+  firms_map_key: password?
+  tomtom_api_key: password?
+  opensky_client_id: str?
+  opensky_client_secret: password?
+  node_memory_mb: int(384,3072)

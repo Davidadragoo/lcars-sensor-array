@@ -1,0 +1,27 @@
+configuration:
+  cesium_ion_token:
+    name: Cesium ion token
+    description: >-
+      Free token from cesium.com/ion (public assets:read token). Turns on Google
+      Photorealistic 3D cities and world terrain. Changing it rebuilds the app on
+      the next start, which takes several minutes on a Raspberry Pi.
+  aisstream_api_key:
+    name: AISStream API key
+    description: Free key from aisstream.io. Turns on live ships (Surface Vessels).
+  firms_map_key:
+    name: NASA FIRMS map key
+    description: Free key from NASA FIRMS. Turns on live active fires.
+  tomtom_api_key:
+    name: TomTom API key
+    description: Optional. Live flow speeds for the simulated traffic layer.
+  opensky_client_id:
+    name: OpenSky client ID
+    description: Optional. More flight-polling credits; flights work without it.
+  opensky_client_secret:
+    name: OpenSky client secret
+    description: Optional. Used with the OpenSky client ID.
+  node_memory_mb:
+    name: Memory cap (MB)
+    description: >-
+      Heap limit for the app's Node server, so it cannot crowd out Home
+      Assistant. 1024 is plenty for normal use.

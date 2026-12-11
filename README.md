@@ -4,7 +4,7 @@ Home Assistant add-on repository for the LCARS Bridge dashboard.
 
 ## Add-ons
 
-- **Sensor Array Core** *(in development)*: runs [God's Eye View](https://github.com/bilawalsidhu/gods-eye-view)
+- **Sensor Array Core** *(0.1.0, testing)*: runs [God's Eye View](https://github.com/bilawalsidhu/gods-eye-view)
   (MIT), a live 3D globe of public flight, ship, satellite and weather data, on the Home Assistant host,
   served through Ingress so it can be embedded in a dashboard panel.
 
