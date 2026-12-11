@@ -12,6 +12,16 @@ opt() { jq -r --arg k "$1" '.[$k] // empty' "$OPTIONS" 2>/dev/null || true; }
 # Server-side keys: read by the running server, take effect on restart.
 export AISSTREAM_API_KEY="$(opt aisstream_api_key)"
 export FIRMS_MAP_KEY="$(opt firms_map_key)"
+AIS_URL="$(opt ais_stream_url)"
+[ -n "$AIS_URL" ] && export AISSTREAM_URL="$AIS_URL"
+AIS_BOXES="$(opt ais_bounding_boxes)"
+if [ -n "$AIS_BOXES" ]; then
+  if echo "$AIS_BOXES" | jq -e 'type == "array" and length > 0' >/dev/null 2>&1; then
+    export AISSTREAM_BOUNDING_BOXES="$AIS_BOXES"
+  else
+    log "Ship watch area is not valid JSON boxes; ignoring it"
+  fi
+fi
 export TOMTOM_API_KEY="$(opt tomtom_api_key)"
 export OPENSKY_CLIENT_ID="$(opt opensky_client_id)"
 export OPENSKY_CLIENT_SECRET="$(opt opensky_client_secret)"
@@ -40,6 +50,9 @@ if [ -n "$CESIUM_ION_TOKEN" ]; then
   fi
 fi
 log "Serving $( [ "$DIST" = "$APP/dist" ] && echo keyless || echo keyed ) build, Node heap cap ${MEM_MB} MB"
+if [ -n "${AISSTREAM_API_KEY}" ]; then
+  log "Ships: feed ${AISSTREAM_URL:-wss://stream.aisstream.io/v0/stream}, area ${AISSTREAM_BOUNDING_BOXES:-whole world}"
+fi
 
 cd "$APP"
 NODE_OPTIONS="--max-old-space-size=$MEM_MB" npx vite preview \

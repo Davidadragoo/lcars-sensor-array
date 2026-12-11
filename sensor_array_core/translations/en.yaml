@@ -6,8 +6,21 @@ configuration:
       Photorealistic 3D cities and world terrain. Changing it rebuilds the app on
       the next start, which takes several minutes on a Raspberry Pi.
   aisstream_api_key:
-    name: AISStream API key
-    description: Free key from aisstream.io. Turns on live ships (Surface Vessels).
+    name: Ship feed key (AIS)
+    description: >-
+      Key or token for the live ships layer. AISStream keys work as is. For Open
+      Waters, put your personal token here and set the ship feed address below.
+  ais_stream_url:
+    name: Ship feed address (AIS)
+    description: >-
+      Leave empty for aisstream.io. For Open Waters use
+      wss://ais.openwaters.io/v0/stream (its aisstream-compatible endpoint).
+  ais_bounding_boxes:
+    name: Ship watch area
+    description: >-
+      Areas to receive ships for, as JSON boxes of [lat, lon] corners, e.g.
+      [[[32,-82],[42,-62]]]. Empty means the whole world. Open Waters' free
+      personal tier allows 400 square degrees in total.
   firms_map_key:
     name: NASA FIRMS map key
     description: Free key from NASA FIRMS. Turns on live active fires.

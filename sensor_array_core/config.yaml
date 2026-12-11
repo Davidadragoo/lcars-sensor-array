@@ -1,5 +1,5 @@
 name: Sensor Array Core
-version: "0.1.0"
+version: "0.2.0"
 slug: sensor_array_core
 description: >-
   Planetary Sensor Grid for LCARS Bridge: God's Eye View, a live 3D globe of
@@ -17,6 +17,8 @@ panel_title: Long Range Sensors
 options:
   cesium_ion_token: ""
   aisstream_api_key: ""
+  ais_stream_url: ""
+  ais_bounding_boxes: ""
   firms_map_key: ""
   tomtom_api_key: ""
   opensky_client_id: ""
@@ -25,6 +27,8 @@ options:
 schema:
   cesium_ion_token: password?
   aisstream_api_key: password?
+  ais_stream_url: str?
+  ais_bounding_boxes: str?
   firms_map_key: password?
   tomtom_api_key: password?
   opensky_client_id: str?

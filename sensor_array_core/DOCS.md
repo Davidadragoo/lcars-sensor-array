@@ -24,7 +24,9 @@ military traffic, satellites, earthquakes, weather, radio and public cameras.
 | Option | Turns on |
 | --- | --- |
 | `cesium_ion_token` | Google Photorealistic 3D cities and world terrain (free Cesium ion account, personal non-commercial use) |
-| `aisstream_api_key` | Live ships |
+| `aisstream_api_key` | Live ships: an AISStream key, or an Open Waters personal token |
+| `ais_stream_url` | Ship feed address. Empty means aisstream.io; for Open Waters use `wss://ais.openwaters.io/v0/stream` |
+| `ais_bounding_boxes` | Ship watch area as JSON `[lat, lon]` corner boxes, e.g. `[[[32,-82],[42,-62]]]` (Mid-Atlantic). Empty means the whole world |
 | `firms_map_key` | Live active fires (NASA FIRMS) |
 | `tomtom_api_key` | Live traffic flow speeds |
 | `opensky_client_id` / `opensky_client_secret` | More flight-polling credits |
@@ -33,6 +35,13 @@ military traffic, satellites, earthquakes, weather, radio and public cameras.
 The Cesium token is compiled into the app's web bundle. When you set or
 change it, the next start rebuilds the app, which takes several minutes on a
 Raspberry Pi. The result is cached, so later restarts are fast.
+
+**Ships:** aisstream.io no longer issues new keys. [Open Waters](https://openwaters.io/api/ais/)
+offers an aisstream-compatible endpoint, free for personal, non-commercial use,
+with personal tokens from openwaters.io/ais/token/. Its free tier limits the
+watch area to 400 square degrees and 50 messages a second, so set a watch
+area. God's Eye View reads the feed address from a setting its code describes
+as a test override, so this works but isn't a God's Eye View feature.
 
 The app's in-app **POWER UP** key panel isn't available in this add-on. Set
 keys here instead.
